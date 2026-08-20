@@ -1,0 +1,74 @@
+{% import "_includes/forms" as forms %}
+
+{#
+ # An account number, with its BU-Schlüssel beside it when the account is not an Automatikkonto.
+ # Keeping the pair together is the point: a tax key that has drifted away from the account it
+ # belongs to is the hardest kind of mapping mistake to spot.
+ #
+ # Field names are bare. Craft renders a plugin's settings HTML inside `namespaceInputs('settings')`
+ # itself, so writing `settings[…]` here produces `settings[settings][…]` — a field that posts
+ # somewhere nothing reads, and silently never saves.
+ #}
+{% macro accountField(config) %}
+    {% import "_includes/forms" as forms %}
+    <div class="field">
+        <div class="heading">
+            <label for="{{ config.name }}">{{ config.label }}</label>
+        </div>
+        {% if config.instructions is defined and config.instructions %}
+            <div class="instructions"><p>{{ config.instructions }}</p></div>
+        {% endif %}
+        <div class="input flex">
+            <input type="text" id="{{ config.name }}" class="text code" size="10"
+                   name="{{ config.name }}" value="{{ config.value }}"
+                   placeholder="{{ 'Account'|t('datevz') }}">
+            {% if config.taxKeyName is defined %}
+                <input type="text" class="text code" size="4"
+                       name="{{ config.taxKeyName }}" value="{{ config.taxKey ?? '' }}"
+                       placeholder="{{ 'BU'|t('datevz') }}">
+            {% endif %}
+        </div>
+    </div>
+{% endmacro %}
+
+{#
+ # Problems, worst first. Errors stop an export; warnings do not, but somebody has to see them.
+ #}
+{% macro problemList(problems) %}
+    {% if problems|length %}
+        {% for level in ['error', 'warning', 'info'] %}
+            {% set matching = problems|filter(p => p.level == level) %}
+            {% if matching|length %}
+                <div class="{{ level == 'error' ? 'error' : (level == 'warning' ? 'warning' : 'light') }}">
+                    <ul class="errors">
+                        {% for problem in matching %}
+                            <li>
+                                {% if problem.reference is defined and problem.reference %}
+                                    <strong>{{ problem.reference }}</strong> —
+                                {% endif %}
+                                {{ problem.message }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+{% endmacro %}
+
+{#
+ # One posting, as a table row.
+ #}
+{% macro postingRow(posting) %}
+    <tr>
+        <td class="code">{{ posting.account }}</td>
+        <td class="code">{{ posting.contraAccount }}</td>
+        <td>{{ posting.debitCredit }}</td>
+        <td class="code" style="text-align: right">{{ posting.amount|number_format(2, ',', '.') }}</td>
+        <td class="code">{{ posting.taxKey }}</td>
+        <td class="code">{{ posting.taxRate ? posting.taxRate|number_format(2, ',', '.') ~ ' %' : '' }}</td>
+        <td>{{ posting.documentField1 }}</td>
+        <td>{{ posting.text }}</td>
+        <td class="light">{{ posting.source }}</td>
+    </tr>
+{% endmacro %}

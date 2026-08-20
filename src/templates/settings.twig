@@ -1,0 +1,487 @@
+{% import "_includes/forms" as forms %}
+{% from "datevz/_macros" import accountField, problemList %}
+
+{% set isPro = plugin.isPro() %}
+
+{{ problemList(problems) }}
+
+<h2>{{ "The practice"|t('datevz') }}</h2>
+
+<p class="light">
+    {{ "These four numbers come from your Steuerberater. Without them DATEV will not read the file at all."|t('datevz') }}
+</p>
+
+{{ forms.autosuggestField({
+    label: "Consultant number (Berater)"|t('datevz'),
+    instructions: "Beraternummer of the practice the batch is for."|t('datevz'),
+    id: 'consultantNumber',
+    name: 'consultantNumber',
+    value: settings.consultantNumber,
+    suggestEnvVars: true,
+}) }}
+
+{{ forms.autosuggestField({
+    label: "Client number (Mandant)"|t('datevz'),
+    instructions: "Mandantennummer this shop is filed under."|t('datevz'),
+    id: 'clientNumber',
+    name: 'clientNumber',
+    value: settings.clientNumber,
+    suggestEnvVars: true,
+}) }}
+
+{{ forms.textField({
+    label: "Initials (Diktatkürzel)"|t('datevz'),
+    id: 'initials',
+    name: 'initials',
+    value: settings.initials,
+    size: 2,
+    maxlength: 2,
+}) }}
+
+{{ forms.textField({
+    label: "Origin (Herkunftskennzeichen)"|t('datevz'),
+    instructions: "Two characters identifying the system the batch came from."|t('datevz'),
+    id: 'origin',
+    name: 'origin',
+    value: settings.origin,
+    size: 2,
+    maxlength: 2,
+}) }}
+
+{{ forms.textField({
+    label: "Exported by"|t('datevz'),
+    instructions: "Leave blank to use the name of whoever runs the export."|t('datevz'),
+    id: 'exportedBy',
+    name: 'exportedBy',
+    value: settings.exportedBy,
+}) }}
+
+<div class="flex">
+    {{ forms.selectField({
+        label: "Fiscal year starts"|t('datevz'),
+        id: 'fiscalYearStartMonth',
+        name: 'fiscalYearStartMonth',
+        value: settings.fiscalYearStartMonth,
+        options: [
+            { label: "January"|t('datevz'), value: 1 },
+            { label: "February"|t('datevz'), value: 2 },
+            { label: "March"|t('datevz'), value: 3 },
+            { label: "April"|t('datevz'), value: 4 },
+            { label: "May"|t('datevz'), value: 5 },
+            { label: "June"|t('datevz'), value: 6 },
+            { label: "July"|t('datevz'), value: 7 },
+            { label: "August"|t('datevz'), value: 8 },
+            { label: "September"|t('datevz'), value: 9 },
+            { label: "October"|t('datevz'), value: 10 },
+            { label: "November"|t('datevz'), value: 11 },
+            { label: "December"|t('datevz'), value: 12 },
+        ],
+    }) }}
+
+    {{ forms.textField({
+        label: "on day"|t('datevz'),
+        id: 'fiscalYearStartDay',
+        name: 'fiscalYearStartDay',
+        value: settings.fiscalYearStartDay,
+        size: 2,
+        type: 'number',
+    }) }}
+</div>
+
+{{ forms.selectField({
+    label: "Chart of accounts"|t('datevz'),
+    instructions: "Picking one here only sets the starting numbers below — it changes nothing on its own."|t('datevz'),
+    id: 'skr',
+    name: 'skr',
+    value: settings.skr,
+    options: [
+        { label: 'SKR03', value: '03' },
+        { label: 'SKR04', value: '04' },
+        { label: "Something else"|t('datevz'), value: '' },
+    ],
+}) }}
+
+{{ forms.selectField({
+    label: "Account length (Sachkontenlänge)"|t('datevz'),
+    instructions: "Debtor accounts are always one digit longer than this — {length} here."|t('datevz', { length: settings.getDebtorAccountLength() }),
+    id: 'accountLength',
+    name: 'accountLength',
+    value: settings.accountLength,
+    options: [
+        { label: '4', value: 4 },
+        { label: '5', value: 5 },
+        { label: '6', value: 6 },
+        { label: '7', value: 7 },
+        { label: '8', value: 8 },
+    ],
+}) }}
+
+{{ forms.selectField({
+    label: "Format version"|t('datevz'),
+    instructions: "Buchungsstapel format version. Ask the practice which their DATEV expects if an import is refused."|t('datevz'),
+    id: 'formatVersion',
+    name: 'formatVersion',
+    value: settings.formatVersion,
+    options: [
+        { label: '13 (125 columns)', value: 13 },
+        { label: '12 (121 columns)', value: 12 },
+    ],
+}) }}
+
+{{ forms.selectField({
+    label: "Encoding"|t('datevz'),
+    instructions: "DATEV's own files are Windows-1252. Choose UTF-8 if customer names lose characters."|t('datevz'),
+    id: 'encoding',
+    name: 'encoding',
+    value: settings.encoding,
+    options: [
+        { label: 'Windows-1252 (ANSI)', value: 'cp1252' },
+        { label: 'UTF-8 with BOM', value: 'utf8-bom' },
+    ],
+}) }}
+
+{{ forms.lightswitchField({
+    label: "Lock entries (Festschreibung)"|t('datevz'),
+    instructions: "Marks the postings final so DATEV will not allow them to be edited after import."|t('datevz'),
+    id: 'lockEntries',
+    name: 'lockEntries',
+    on: settings.lockEntries,
+}) }}
+
+<hr>
+
+<h2>{{ "What gets exported"|t('datevz') }}</h2>
+
+{{ forms.checkboxSelectField({
+    label: "Order statuses"|t('datevz'),
+    instructions: "Leave everything unchecked to export every completed order."|t('datevz'),
+    id: 'orderStatusHandles',
+    name: 'orderStatusHandles',
+    values: settings.orderStatusHandles,
+    options: orderStatusOptions,
+    showAllOption: false,
+}) }}
+
+{{ forms.selectField({
+    label: "Booking date"|t('datevz'),
+    instructions: "Which date the Belegdatum carries, and which the export period filters on."|t('datevz'),
+    id: 'documentDateSource',
+    name: 'documentDateSource',
+    value: settings.documentDateSource,
+    options: [
+        { label: "Order date"|t('datevz'), value: 'dateOrdered' },
+        { label: "Payment date"|t('datevz'), value: 'datePaid' },
+    ],
+}) }}
+
+{{ forms.selectField({
+    label: "Document number (Belegfeld 1)"|t('datevz'),
+    id: 'documentNumberSource',
+    name: 'documentNumberSource',
+    value: settings.documentNumberSource,
+    options: [
+        { label: "Order reference"|t('datevz'), value: 'reference' },
+        { label: "Order number"|t('datevz'), value: 'number' },
+        { label: "Short number"|t('datevz'), value: 'shortNumber' },
+        { label: "Order ID"|t('datevz'), value: 'id' },
+    ],
+}) }}
+
+{{ forms.textField({
+    label: "Booking text"|t('datevz'),
+    instructions: "An object template rendered against the order. Trimmed to 60 characters."|t('datevz'),
+    id: 'bookingTextTemplate',
+    name: 'bookingTextTemplate',
+    value: settings.bookingTextTemplate,
+    class: 'code',
+}) }}
+
+{{ forms.textField({
+    label: "Home country"|t('datevz'),
+    instructions: "Two-letter code the shop supplies from. Blank uses the store's location address."|t('datevz'),
+    id: 'homeCountry',
+    name: 'homeCountry',
+    value: settings.homeCountry,
+    size: 2,
+    placeholder: 'DE',
+}) }}
+
+{{ forms.lightswitchField({
+    label: "Reverse charge for EU businesses"|t('datevz'),
+    instructions: "An EU order with a valid VAT ID for its own country books as a tax-free intra-community supply."|t('datevz'),
+    id: 'reverseChargeEnabled',
+    name: 'reverseChargeEnabled',
+    on: settings.reverseChargeEnabled,
+}) }}
+
+{{ forms.lightswitchField({
+    label: "One Stop Shop"|t('datevz'),
+    instructions: "Book EU distance sales to their destination country's account. Needs the accounts below."|t('datevz'),
+    id: 'ossEnabled',
+    name: 'ossEnabled',
+    on: settings.ossEnabled,
+    disabled: not isPro,
+    warning: isPro ? null : "Pro"|t('datevz'),
+}) }}
+
+{{ forms.selectField({
+    label: "Discounts"|t('datevz'),
+    id: 'discountHandling',
+    name: 'discountHandling',
+    value: settings.discountHandling,
+    options: [
+        { label: "Net off the revenue line"|t('datevz'), value: 'net' },
+        { label: "Post to their own account"|t('datevz'), value: 'separate' },
+    ],
+}) }}
+
+{{ forms.lightswitchField({
+    label: "Shipping has its own revenue accounts"|t('datevz'),
+    id: 'separateShippingRevenue',
+    name: 'separateShippingRevenue',
+    on: settings.separateShippingRevenue,
+}) }}
+
+{{ forms.lightswitchField({
+    label: "Never export an order twice"|t('datevz'),
+    instructions: "An order that is already in a batch is left out of the next one."|t('datevz'),
+    id: 'preventReExport',
+    name: 'preventReExport',
+    on: settings.preventReExport,
+}) }}
+
+{{ forms.textField({
+    label: "Rounding tolerance"|t('datevz'),
+    instructions: "How far the postings may fall from the order total before the export refuses. Needs a rounding account."|t('datevz'),
+    id: 'roundingTolerance',
+    name: 'roundingTolerance',
+    value: settings.roundingTolerance,
+    size: 6,
+}) }}
+
+<hr>
+
+<h2>{{ "Debtors"|t('datevz') }}</h2>
+
+{{ forms.selectField({
+    label: "Debtor accounts"|t('datevz'),
+    id: 'debtorMode',
+    name: 'debtorMode',
+    value: settings.debtorMode,
+    options: [
+        { label: "One collective account"|t('datevz'), value: 'collective' },
+        { label: "A personal account per customer (Pro)"|t('datevz'), value: 'perCustomer' },
+    ],
+}) }}
+
+{{ accountField({
+    label: "Collective debtor account"|t('datevz'),
+    name: 'collectiveDebtorAccount',
+    value: settings.collectiveDebtorAccount,
+    instructions: "Every receivable books here. SKR03 shops often use 1400, SKR04 shops 1200."|t('datevz'),
+}) }}
+
+<div class="flex">
+    {{ forms.textField({
+        label: "Number range from"|t('datevz'),
+        id: 'debtorRangeStart',
+        name: 'debtorRangeStart',
+        value: settings.debtorRangeStart,
+        size: 8,
+        disabled: not isPro,
+    }) }}
+
+    {{ forms.textField({
+        label: "to"|t('datevz'),
+        id: 'debtorRangeEnd',
+        name: 'debtorRangeEnd',
+        value: settings.debtorRangeEnd,
+        size: 8,
+        disabled: not isPro,
+    }) }}
+</div>
+
+<hr>
+
+<h2>{{ "Accounts"|t('datevz') }}</h2>
+
+<p class="light">
+    {{ "The presets are a starting point, not advice. Your Steuerberater decides which accounts this shop books to."|t('datevz') }}
+</p>
+
+<div class="btngroup">
+    <button type="button" class="btn" data-datevz-preset="03">{{ "Fill from SKR03"|t('datevz') }}</button>
+    <button type="button" class="btn" data-datevz-preset="04">{{ "Fill from SKR04"|t('datevz') }}</button>
+</div>
+
+{{ accountField({ label: "Revenue, standard rate"|t('datevz'), name: 'accountRevenueStandard', value: settings.accountRevenueStandard, taxKey: settings.taxKeyStandard, taxKeyName: 'taxKeyStandard' }) }}
+{{ accountField({ label: "Revenue, reduced rate"|t('datevz'), name: 'accountRevenueReduced', value: settings.accountRevenueReduced, taxKey: settings.taxKeyReduced, taxKeyName: 'taxKeyReduced' }) }}
+{{ accountField({ label: "Revenue, zero rated"|t('datevz'), name: 'accountRevenueZero', value: settings.accountRevenueZero, taxKey: settings.taxKeyZero, taxKeyName: 'taxKeyZero' }) }}
+{{ accountField({ label: "Revenue, intra-community supply"|t('datevz'), name: 'accountRevenueEu', value: settings.accountRevenueEu, taxKey: settings.taxKeyEu, taxKeyName: 'taxKeyEu' }) }}
+{{ accountField({ label: "Revenue, export"|t('datevz'), name: 'accountRevenueExport', value: settings.accountRevenueExport, taxKey: settings.taxKeyExport, taxKeyName: 'taxKeyExport' }) }}
+{{ accountField({ label: "Revenue, otherwise tax free"|t('datevz'), name: 'accountRevenueTaxFree', value: settings.accountRevenueTaxFree, taxKey: settings.taxKeyTaxFree, taxKeyName: 'taxKeyTaxFree' }) }}
+{{ accountField({ label: "Shipping, standard rate"|t('datevz'), name: 'accountShippingStandard', value: settings.accountShippingStandard }) }}
+{{ accountField({ label: "Shipping, reduced rate"|t('datevz'), name: 'accountShippingReduced', value: settings.accountShippingReduced }) }}
+{{ accountField({ label: "Discounts granted"|t('datevz'), name: 'accountDiscount', value: settings.accountDiscount }) }}
+{{ accountField({ label: "Rounding differences"|t('datevz'), name: 'accountRounding', value: settings.accountRounding, instructions: "Leave blank to have the export refuse anything that does not add up."|t('datevz') }) }}
+
+<hr>
+
+<h2>{{ "Payments"|t('datevz') }}{% if not isPro %} <span class="light">({{ "Pro"|t('datevz') }})</span>{% endif %}</h2>
+
+{{ forms.lightswitchField({
+    label: "Post payments"|t('datevz'),
+    instructions: "Each successful transaction is booked against the money account for its gateway."|t('datevz'),
+    id: 'postPayments',
+    name: 'postPayments',
+    on: settings.postPayments,
+    disabled: not isPro,
+}) }}
+
+{{ accountField({ label: "Default money account"|t('datevz'), name: 'accountPaymentDefault', value: settings.accountPaymentDefault, instructions: "Used by any gateway with no account of its own. A Geldtransit account is the usual choice."|t('datevz') }) }}
+
+{% if gateways|length %}
+    <div class="field">
+        <div class="heading"><label>{{ "Money account per gateway"|t('datevz') }}</label></div>
+        <table class="data fullwidth">
+            <thead><tr><th>{{ "Gateway"|t('datevz') }}</th><th>{{ "Account"|t('datevz') }}</th></tr></thead>
+            <tbody>
+                {% for gateway in gateways %}
+                    <tr>
+                        <td>{{ gateway.name }} <span class="light code">{{ gateway.handle }}</span></td>
+                        <td>
+                            <input type="text" class="text code" size="8"
+                                   name="paymentAccounts[{{ gateway.handle }}]"
+                                   value="{{ settings.paymentAccounts[gateway.handle] ?? '' }}"
+                                   {{ isPro ? '' : 'disabled' }}>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endif %}
+
+{{ forms.lightswitchField({
+    label: "Post gateway fees"|t('datevz'),
+    instructions: "Only when the gateway records a fee on the transaction — nothing is estimated."|t('datevz'),
+    id: 'postGatewayFees',
+    name: 'postGatewayFees',
+    on: settings.postGatewayFees,
+    disabled: not isPro,
+}) }}
+
+{{ accountField({ label: "Gateway fees"|t('datevz'), name: 'accountFees', value: settings.accountFees }) }}
+
+{{ forms.lightswitchField({
+    label: "Post refunds"|t('datevz'),
+    id: 'postRefunds',
+    name: 'postRefunds',
+    on: settings.postRefunds,
+    disabled: not isPro,
+}) }}
+
+{{ forms.lightswitchField({
+    label: "A refund also reverses the revenue"|t('datevz'),
+    instructions: "Off leaves only the money movement, which leaves the debtor account carrying the balance."|t('datevz'),
+    id: 'refundPostsCreditNote',
+    name: 'refundPostsCreditNote',
+    on: settings.refundPostsCreditNote,
+    disabled: not isPro,
+}) }}
+
+<hr>
+
+<h2>{{ "One Stop Shop accounts"|t('datevz') }}{% if not isPro %} <span class="light">({{ "Pro"|t('datevz') }})</span>{% endif %}</h2>
+
+<p class="light">{{ "Only the countries you actually sell to need an account. Everything left blank is reported as a problem before it can reach a file."|t('datevz') }}</p>
+
+<table class="data fullwidth">
+    <thead>
+        <tr>
+            <th>{{ "Country"|t('datevz') }}</th>
+            <th>{{ "Revenue account"|t('datevz') }}</th>
+            <th>{{ "BU key"|t('datevz') }}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for code, prefix in euCountries %}
+            <tr>
+                <td><strong>{{ code }}</strong> <span class="light">{{ prefix }}</span></td>
+                <td><input type="text" class="text code" size="8" name="ossAccounts[{{ code }}][account]" value="{{ settings.ossAccounts[code].account ?? '' }}" {{ isPro ? '' : 'disabled' }}></td>
+                <td><input type="text" class="text code" size="4" name="ossAccounts[{{ code }}][taxKey]" value="{{ settings.ossAccounts[code].taxKey ?? '' }}" {{ isPro ? '' : 'disabled' }}></td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<hr>
+
+<h2>{{ "Account mapping rules"|t('datevz') }}{% if not isPro %} <span class="light">({{ "Pro"|t('datevz') }})</span>{% endif %}</h2>
+
+{{ forms.editableTableField({
+    label: "Rules"|t('datevz'),
+    instructions: "First match wins, and a rule beats the accounts above. `*` works as a wildcard."|t('datevz'),
+    id: 'accountRules',
+    name: 'accountRules',
+    cols: {
+        match: {
+            heading: "Match on"|t('datevz'),
+            type: 'select',
+            options: {
+                sku: 'SKU',
+                productType: "Product type"|t('datevz'),
+                category: "Category"|t('datevz'),
+                shippingMethod: "Shipping method"|t('datevz'),
+            },
+        },
+        value: { heading: "Value"|t('datevz'), type: 'singleline', code: true },
+        account: { heading: "Account"|t('datevz'), type: 'singleline', code: true, width: 90 },
+        taxKey: { heading: "BU key"|t('datevz'), type: 'singleline', code: true, width: 70 },
+    },
+    rows: settings.getAccountRules(),
+    addRowLabel: "Add a rule"|t('datevz'),
+    static: not isPro,
+}) }}
+
+<hr>
+
+<h2>{{ "Logging"|t('datevz') }}</h2>
+
+{{ forms.lightswitchField({
+    label: "Keep a log"|t('datevz'),
+    id: 'loggingEnabled',
+    name: 'loggingEnabled',
+    on: settings.loggingEnabled,
+}) }}
+
+{{ forms.textField({
+    label: "Days of history"|t('datevz'),
+    instructions: "0 keeps everything."|t('datevz'),
+    id: 'logRetentionDays',
+    name: 'logRetentionDays',
+    value: settings.logRetentionDays,
+    size: 5,
+}) }}
+
+{% js %}
+(function() {
+    var presets = {{ presets|json_encode|raw }};
+
+    document.querySelectorAll('[data-datevz-preset]').forEach(function(button) {
+        button.addEventListener('click', function() {
+            var accounts = presets[button.getAttribute('data-datevz-preset')] || {};
+
+            Object.keys(accounts).forEach(function(name) {
+                var field = document.querySelector('[name="' + name + '"]');
+
+                // Never overwrite a number somebody has already put in: a preset is a starting
+                // point, and clobbering a practice's own account numbers is unforgivable.
+                if (field && field.value === '') {
+                    field.value = accounts[name];
+                }
+            });
+        });
+    });
+})();
+{% endjs %}

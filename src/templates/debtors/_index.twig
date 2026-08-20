@@ -1,0 +1,58 @@
+{% extends "_layouts/cp" %}
+{% import "_includes/forms" as forms %}
+
+{% set title = "Debtors"|t('datevz') %}
+{% set selectedSubnavItem = 'debtors' %}
+
+{% block content %}
+    <form method="get" accept-charset="UTF-8" class="flex">
+        {{ forms.text({ name: 'search', value: search, placeholder: "Search"|t('datevz') }) }}
+        <button type="submit" class="btn">{{ "Search"|t('datevz') }}</button>
+    </form>
+
+    <p class="light">
+        {{ "Numbers are allocated from {from} to {to}. The next one is {next}."|t('datevz', {
+            from: settings.debtorRangeStart,
+            to: settings.debtorRangeEnd,
+            next: nextAccount ?? "— the range is full"|t('datevz'),
+        }) }}
+    </p>
+
+    {% if debtors|length %}
+        <form method="post" accept-charset="UTF-8">
+            {{ csrfInput() }}
+            {{ actionInput('datevz/debtors/export') }}
+            {{ redirectInput('datevz/debtors') }}
+            <div class="buttons">
+                <button type="submit" class="btn submit">{{ "Export master data"|t('datevz') }}</button>
+            </div>
+        </form>
+
+        <table class="data fullwidth">
+            <thead>
+                <tr>
+                    <th>{{ "Account"|t('datevz') }}</th>
+                    <th>{{ "Name"|t('datevz') }}</th>
+                    <th>{{ "Email"|t('datevz') }}</th>
+                    <th>{{ "Country"|t('datevz') }}</th>
+                    <th>{{ "VAT ID"|t('datevz') }}</th>
+                    <th>{{ "Exported"|t('datevz') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for debtor in debtors %}
+                    <tr>
+                        <td class="code">{{ debtor.account }}</td>
+                        <td>{{ debtor.displayName() }}</td>
+                        <td>{{ debtor.email }}</td>
+                        <td>{{ debtor.countryCode }}</td>
+                        <td class="code">{{ debtor.vatId }}</td>
+                        <td>{{ debtor.dateExported ? debtor.dateExported|datetime('short') : '—' }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>{{ "No debtor accounts have been allocated yet. They are created as orders are exported."|t('datevz') }}</p>
+    {% endif %}
+{% endblock %}

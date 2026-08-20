@@ -1,0 +1,41 @@
+{% extends "_layouts/cp" %}
+
+{% set title = "Batches"|t('datevz') %}
+{% set selectedSubnavItem = 'batches' %}
+
+{% block content %}
+    {% if batches|length %}
+        <table class="data fullwidth">
+            <thead>
+                <tr>
+                    <th>{{ "Name"|t('datevz') }}</th>
+                    <th>{{ "Type"|t('datevz') }}</th>
+                    <th>{{ "Orders"|t('datevz') }}</th>
+                    <th>{{ "Lines"|t('datevz') }}</th>
+                    <th style="text-align: right">{{ "Total"|t('datevz') }}</th>
+                    <th>{{ "Created"|t('datevz') }}</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for batch in batches %}
+                    <tr>
+                        <td><a href="{{ url('datevz/batches/' ~ batch.id) }}">{{ batch.name }}</a></td>
+                        <td>{{ batch.isBookings() ? "Bookings"|t('datevz') : "Debtors"|t('datevz') }}</td>
+                        <td>{{ batch.orderCount }}</td>
+                        <td>{{ batch.lineCount }}</td>
+                        <td class="code" style="text-align: right">{{ batch.totalAmount|number_format(2, ',', '.') }}</td>
+                        <td>{{ batch.dateCreated ? batch.dateCreated|datetime('short') }}</td>
+                        <td>
+                            <a class="btn small" href="{{ actionUrl('datevz/batches/download', { batchId: batch.id }) }}">
+                                {{ "Download"|t('datevz') }}
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>{{ "Nothing has been exported yet."|t('datevz') }}</p>
+    {% endif %}
+{% endblock %}

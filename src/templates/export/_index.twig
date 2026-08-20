@@ -1,0 +1,119 @@
+{% extends "_layouts/cp" %}
+{% import "_includes/forms" as forms %}
+{% from "datevz/_macros" import problemList, postingRow %}
+
+{% set title = "Export"|t('datevz') %}
+{% set selectedSubnavItem = 'export' %}
+
+{% block content %}
+    <form method="post" accept-charset="UTF-8">
+        {{ csrfInput() }}
+        {{ actionInput('datevz/export/preview') }}
+
+        <div class="flex">
+            {{ forms.dateField({
+                label: "From"|t('datevz'),
+                name: 'from',
+                value: criteria.from,
+            }) }}
+
+            {{ forms.dateField({
+                label: "To"|t('datevz'),
+                name: 'to',
+                value: criteria.to,
+            }) }}
+        </div>
+
+        {{ forms.checkboxSelectField({
+            label: "Order statuses"|t('datevz'),
+            instructions: "Nothing checked uses the statuses from the settings."|t('datevz'),
+            name: 'statuses',
+            values: criteria.statuses,
+            options: statuses,
+            showAllOption: false,
+        }) }}
+
+        {{ forms.lightswitchField({
+            label: "Include orders that were exported before"|t('datevz'),
+            name: 'includeExported',
+            on: criteria.includeExported,
+        }) }}
+
+        <div class="buttons">
+            <button type="submit" class="btn submit">{{ "Preview"|t('datevz') }}</button>
+        </div>
+    </form>
+
+    {% if preview is not null %}
+        <hr>
+
+        <h2>{{ "{orders} orders, {lines} lines"|t('datevz', { orders: preview.totals.orders, lines: preview.totals.lines }) }}</h2>
+
+        <p>
+            {{ "Gross"|t('datevz') }}: <strong class="code">{{ preview.totals.gross|number_format(2, ',', '.') }}</strong>
+            &nbsp;·&nbsp;
+            {{ "Tax"|t('datevz') }}: <strong class="code">{{ preview.totals.tax|number_format(2, ',', '.') }}</strong>
+        </p>
+
+        {{ problemList(problems) }}
+
+        {% set errorCount = problems|filter(p => p.level == 'error')|length %}
+
+        {% if preview.sets|length %}
+            <form method="post" accept-charset="UTF-8">
+                {{ csrfInput() }}
+                {{ actionInput('datevz/export/create') }}
+                <input type="hidden" name="from" value="{{ criteria.from ? criteria.from|date('Y-m-d') : '' }}">
+                <input type="hidden" name="to" value="{{ criteria.to ? criteria.to|date('Y-m-d') : '' }}">
+                {% for status in criteria.statuses %}
+                    <input type="hidden" name="statuses[]" value="{{ status }}">
+                {% endfor %}
+                <input type="hidden" name="includeExported" value="{{ criteria.includeExported ? 1 : 0 }}">
+
+                {% if errorCount %}
+                    {{ forms.checkboxField({
+                        label: "Export anyway, with {count} unresolved problems"|t('datevz', { count: errorCount }),
+                        name: 'force',
+                    }) }}
+                {% endif %}
+
+                <div class="buttons">
+                    <button type="submit" class="btn submit">{{ "Create the batch"|t('datevz') }}</button>
+                </div>
+            </form>
+
+            <hr>
+
+            {% for set in preview.sets %}
+                <h3>
+                    {{ set.orderReference }}
+                    <span class="light">{{ craft.datevz.treatmentLabel(set.treatment) }}</span>
+                    {% if set.hasProblems() %}<span class="error">●</span>{% endif %}
+                </h3>
+
+                <table class="data fullwidth">
+                    <thead>
+                        <tr>
+                            <th>{{ "Konto"|t('datevz') }}</th>
+                            <th>{{ "Gegenkonto"|t('datevz') }}</th>
+                            <th>{{ "S/H"|t('datevz') }}</th>
+                            <th style="text-align: right">{{ "Umsatz"|t('datevz') }}</th>
+                            <th>{{ "BU"|t('datevz') }}</th>
+                            <th>{{ "Rate"|t('datevz') }}</th>
+                            <th>{{ "Beleg"|t('datevz') }}</th>
+                            <th>{{ "Text"|t('datevz') }}</th>
+                            <th>{{ "From"|t('datevz') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for posting in set.postings %}
+                            {{ postingRow(posting) }}
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                {{ problemList(set.problems) }}
+            {% endfor %}
+        {% endif %}
+    {% endif %}
+{% endblock %}

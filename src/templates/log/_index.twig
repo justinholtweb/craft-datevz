@@ -1,0 +1,40 @@
+{% extends "_layouts/cp" %}
+
+{% set title = "Log"|t('datevz') %}
+{% set selectedSubnavItem = 'log' %}
+
+{% block content %}
+    <form method="post" accept-charset="UTF-8">
+        {{ csrfInput() }}
+        {{ actionInput('datevz/log/prune') }}
+        {{ redirectInput('datevz/log') }}
+        <div class="buttons">
+            <button type="submit" class="btn">{{ "Prune old entries"|t('datevz') }}</button>
+        </div>
+    </form>
+
+    {% if entries|length %}
+        <table class="data fullwidth">
+            <thead>
+                <tr>
+                    <th>{{ "When"|t('datevz') }}</th>
+                    <th>{{ "Action"|t('datevz') }}</th>
+                    <th>{{ "Level"|t('datevz') }}</th>
+                    <th>{{ "Summary"|t('datevz') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in entries %}
+                    <tr>
+                        <td>{{ entry.dateCreated|datetime('short') }}</td>
+                        <td>{{ entry.action }}</td>
+                        <td class="{{ entry.level == 'error' ? 'error' : (entry.level == 'warning' ? 'warning' : 'light') }}">{{ entry.level }}</td>
+                        <td><a href="{{ url('datevz/log/' ~ entry.id) }}">{{ entry.summary }}</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>{{ "The log is empty."|t('datevz') }}</p>
+    {% endif %}
+{% endblock %}

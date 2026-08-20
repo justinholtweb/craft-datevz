@@ -1,0 +1,77 @@
+{% extends "_layouts/cp" %}
+{% from "datevz/_macros" import problemList %}
+
+{% set title = batch.name %}
+{% set selectedSubnavItem = 'batches' %}
+{% set crumbs = [{ label: "Batches"|t('datevz'), url: url('datevz/batches') }] %}
+
+{% block content %}
+    <div class="flex">
+        <a class="btn submit" href="{{ actionUrl('datevz/batches/download', { batchId: batch.id }) }}">
+            {{ "Download {name}"|t('datevz', { name: batch.fileName }) }}
+        </a>
+
+        {% if canManage %}
+            <form method="post" accept-charset="UTF-8">
+                {{ csrfInput() }}
+                {{ actionInput('datevz/batches/delete') }}
+                <input type="hidden" name="batchId" value="{{ batch.id }}">
+                <button type="submit" class="btn">{{ "Delete"|t('datevz') }}</button>
+            </form>
+        {% endif %}
+    </div>
+
+    <p class="light">
+        {{ "Format"|t('datevz') }} {{ batch.formatVersion }} ·
+        {{ batch.encoding }} ·
+        {{ batch.lineCount }} {{ "lines"|t('datevz') }} ·
+        {{ batch.sizeInBytes() }} {{ "bytes"|t('datevz') }}
+        {% if batch.dateFrom %}
+            · {{ batch.dateFrom|date('d.m.Y') }} – {{ batch.dateTo|date('d.m.Y') }}
+        {% endif %}
+    </p>
+
+    <p class="light">
+        {# The checksum is what lets a merchant prove the file the practice holds is the file that
+           was produced here, months after the fact. #}
+        <span class="code">sha256:{{ batch.checksum }}</span>
+        {% if batch.verifyChecksum() %}
+            <span class="success">✓ {{ "unchanged"|t('datevz') }}</span>
+        {% else %}
+            <span class="error">✕ {{ "the stored file no longer matches its checksum"|t('datevz') }}</span>
+        {% endif %}
+    </p>
+
+    {{ problemList(batch.problems) }}
+
+    <h2>{{ "The file"|t('datevz') }}</h2>
+
+    <div style="max-height: 30em; overflow: auto; background: #fafafa; padding: 1em; border-radius: 4px;">
+        <pre class="code" style="white-space: pre; font-size: 11px;">{% for line in lines %}{{ line }}
+{% endfor %}</pre>
+        {% if truncated %}
+            <p class="light">{{ "Only the first 200 lines are shown. Download the file for the rest."|t('datevz') }}</p>
+        {% endif %}
+    </div>
+
+    {% if orders|length %}
+        <h2>{{ "Orders"|t('datevz') }}</h2>
+
+        <table class="data fullwidth">
+            <thead>
+                <tr>
+                    <th>{{ "Order"|t('datevz') }}</th>
+                    <th style="text-align: right">{{ "Posted"|t('datevz') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in orders %}
+                    <tr>
+                        <td><a href="{{ cpUrl('commerce/orders/' ~ row.orderId) }}">#{{ row.orderId }}</a></td>
+                        <td class="code" style="text-align: right">{{ row.amount|number_format(2, ',', '.') }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

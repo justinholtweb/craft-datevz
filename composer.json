@@ -1,0 +1,59 @@
+{
+    "name": "justinholtweb/craft-datevz",
+    "description": "DATEV bookkeeping export for Craft Commerce — turn orders, payments and refunds into an importable DATEV-Format Buchungsstapel with German VAT, OSS and reverse-charge handled.",
+    "version": "5.0.0",
+    "type": "craft-plugin",
+    "keywords": [
+        "craftcms",
+        "craft-plugin",
+        "craft-commerce",
+        "commerce",
+        "datev",
+        "buchhaltung",
+        "accounting",
+        "germany",
+        "skr03",
+        "skr04",
+        "oss",
+        "vat"
+    ],
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Justin Holt",
+            "homepage": "https://justinholt.com"
+        }
+    ],
+    "support": {
+        "email": "justin@justinholt.com"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "require": {
+        "php": "^8.2",
+        "ext-json": "*",
+        "ext-iconv": "*",
+        "craftcms/cms": "^5.3.0",
+        "craftcms/commerce": "^5.0.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "justinholtweb\\datevz\\": "src/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "craftcms/plugin-installer": true,
+            "yiisoft/yii2-composer": true
+        }
+    },
+    "extra": {
+        "name": "Datevz",
+        "handle": "datevz",
+        "developer": "Justin Holt",
+        "developerUrl": "https://justinholt.com",
+        "documentationUrl": "https://github.com/justinholtweb/craft-datevz/blob/main/README.md",
+        "changelogUrl": "https://raw.githubusercontent.com/justinholtweb/craft-datevz/main/CHANGELOG.md",
+        "class": "justinholtweb\\datevz\\Plugin"
+    }
+}

@@ -1,0 +1,23 @@
+{% extends "_layouts/cp" %}
+
+{% set title = entry.summary %}
+{% set selectedSubnavItem = 'log' %}
+{% set crumbs = [{ label: "Log"|t('datevz'), url: url('datevz/log') }] %}
+
+{% block content %}
+    <p class="light">
+        {{ entry.dateCreated|datetime('short') }} · {{ entry.action }} · {{ entry.level }}
+        {% if entry.batchId %}
+            · <a href="{{ url('datevz/batches/' ~ entry.batchId) }}">{{ "Batch {id}"|t('datevz', { id: entry.batchId }) }}</a>
+        {% endif %}
+    </p>
+
+    {% if entry.message %}
+        <pre class="code">{{ entry.message }}</pre>
+    {% endif %}
+
+    {% if entry.context %}
+        <h2>{{ "Context"|t('datevz') }}</h2>
+        <pre class="code">{{ entry.context|json_decode|json_encode(constant('JSON_PRETTY_PRINT')) }}</pre>
+    {% endif %}
+{% endblock %}

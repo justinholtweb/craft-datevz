@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Datevz">
+    <!-- A journal page ruled into Soll and Haben: the shape of a Buchungsstapel. -->
+    <path d="M18 8h50l16 16v68a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M66 8v18h18" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M49 44v40" stroke="currentColor" stroke-width="5"/>
+    <path d="M26 44h46" stroke="currentColor" stroke-width="5"/>
+    <path d="M28 58h14M28 70h10" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <path d="M58 58h14M58 70h10" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+</svg>

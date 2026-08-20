@@ -1,0 +1,48 @@
+{% from "datevz/_macros" import problemList, postingRow %}
+
+<div class="datevz-panel" style="margin-top: 24px;">
+    <h3>{{ "DATEV"|t('datevz') }}</h3>
+
+    <p class="light">
+        {{ craft.datevz.treatmentLabel(set.treatment) }}
+        {% if set.debtorAccount %}
+            · {{ "Debtor"|t('datevz') }} <span class="code">{{ set.debtorAccount }}</span>
+        {% endif %}
+        {% if state %}
+            · {{ "Exported {date}"|t('datevz', { date: state.dateExported|datetime('short') }) }}
+            {% if state.batchId %}
+                (<a href="{{ url('datevz/batches/' ~ state.batchId) }}">{{ "batch {id}"|t('datevz', { id: state.batchId }) }}</a>)
+            {% endif %}
+            {% if state.exportCount > 1 %}
+                · <span class="warning">{{ "exported {count} times"|t('datevz', { count: state.exportCount }) }}</span>
+            {% endif %}
+        {% else %}
+            · <span class="light">{{ "not exported yet"|t('datevz') }}</span>
+        {% endif %}
+    </p>
+
+    {% if set.postings|length %}
+        <table class="data fullwidth">
+            <thead>
+                <tr>
+                    <th>{{ "Konto"|t('datevz') }}</th>
+                    <th>{{ "Gegenkonto"|t('datevz') }}</th>
+                    <th>{{ "S/H"|t('datevz') }}</th>
+                    <th style="text-align: right">{{ "Umsatz"|t('datevz') }}</th>
+                    <th>{{ "BU"|t('datevz') }}</th>
+                    <th>{{ "Rate"|t('datevz') }}</th>
+                    <th>{{ "Beleg"|t('datevz') }}</th>
+                    <th>{{ "Text"|t('datevz') }}</th>
+                    <th>{{ "From"|t('datevz') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for posting in set.postings %}
+                    {{ postingRow(posting) }}
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    {{ problemList(set.problems) }}
+</div>
