@@ -345,8 +345,7 @@
                         <td>
                             <input type="text" class="text code" size="8"
                                    name="paymentAccounts[{{ gateway.handle }}]"
-                                   value="{{ settings.paymentAccounts[gateway.handle] ?? '' }}"
-                                  >
+                                   value="{{ settings.paymentAccounts[gateway.handle] ?? '' }}">
                         </td>
                     </tr>
                 {% endfor %}
