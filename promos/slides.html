@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<!-- handmade: hand-tuned deck -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Datevz — Plugin Store promos</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --charcoal: #0f0f1a;
+    --charcoal-light: #1a1a2e;
+    --charcoal-lighter: #252540;
+    --accent: #1F6379;
+    --accent-light: #3E9AB4;
+    --gold: #E8B65A;
+    --off-white: #f0f0f5;
+  }
+
+  html { background: #000; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--off-white);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---- slide shell ---------------------------------------------------- */
+  .slide {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 85% 15%, rgba(31, 99, 121, 0.26) 0%, transparent 40%),
+      radial-gradient(ellipse at 65% 5%,  rgba(62, 154, 180, 0.15) 0%, transparent 35%),
+      radial-gradient(ellipse at 15% 85%, rgba(232, 182, 90, 0.07) 0%, transparent 40%),
+      radial-gradient(ellipse at 35% 95%, rgba(31, 99, 121, 0.10) 0%, transparent 35%),
+      linear-gradient(135deg, #0f0f1a 0%, #101a20 30%, #121e24 60%, #0f0f1a 100%);
+  }
+
+  /* Oversized watermark, echoing the app icon */
+  .slide::after {
+    content: '';
+    position: absolute;
+    top: -34%;
+    left: -22%;
+    width: 2500px;
+    height: 2500px;
+    background: url('assets/watermark.svg') no-repeat center / contain;
+    opacity: 0.055;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Hairline along the top edge */
+  .slide::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light), var(--gold), var(--accent));
+    z-index: 5;
+  }
+
+  .inner {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    padding: 118px 130px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* ---- type ------------------------------------------------------------ */
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: rgba(240, 240, 245, 0.62);
+    margin-bottom: 34px;
+  }
+  .eyebrow .rule {
+    width: 58px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--accent-light);
+  }
+
+  h1, h2 {
+    font-family: 'Jersey 20', sans-serif;
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: 0.005em;
+  }
+
+  .gradient-text {
+    background: linear-gradient(100deg, #2E7F9B 0%, #4FA9C4 34%, #86CFE2 68%, #E8B65A 104%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .lede {
+    font-size: 34px;
+    line-height: 1.5;
+    color: rgba(240, 240, 245, 0.72);
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  }
+
+  /* ---- cover slide ----------------------------------------------------- */
+  .cover .inner { gap: 90px; }
+  .cover .copy { flex: 1 1 auto; }
+  .cover h1 { font-size: 210px; margin-bottom: 26px; }
+  .cover .tagline {
+    font-family: 'Jersey 20', sans-serif;
+    font-size: 60px;
+    line-height: 1.02;
+    color: var(--off-white);
+    margin-bottom: 40px;
+    max-width: 15ch;
+  }
+  .cover .lede { max-width: 27ch; font-size: 30px; }
+
+  .cover .mark {
+    flex: 0 0 auto;
+    width: 460px;
+    height: 460px;
+    filter: drop-shadow(14px 14px 0 rgba(0, 0, 0, 0.35));
+  }
+  .cover .mark img { width: 100%; height: 100%; display: block; }
+
+  .badges { display: flex; gap: 16px; margin-top: 52px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 26px;
+    font-size: 22px;
+    font-weight: 500;
+    color: rgba(240, 240, 245, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 999px;
+  }
+  .badge .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent-light);
+  }
+
+  /* ---- the before/after statement -------------------------------------- */
+  .statement .inner { flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .statement .eyebrow { justify-content: center; }
+  .swap { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: 8px; }
+  .swap .caption {
+    font-size: 26px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(240, 240, 245, 0.42);
+  }
+  .swap .before {
+    font-size: 92px;
+    color: rgba(240, 240, 245, 0.34);
+    letter-spacing: 0.02em;
+  }
+  .swap .arrow {
+    width: 4px;
+    height: 62px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, rgba(62,154,180,0.15), var(--accent-light));
+    position: relative;
+  }
+  .swap .arrow::after {
+    content: '';
+    position: absolute;
+    left: 50%; bottom: -4px;
+    width: 18px; height: 18px;
+    transform: translateX(-50%) rotate(45deg);
+    border-right: 4px solid var(--accent-light);
+    border-bottom: 4px solid var(--accent-light);
+    border-radius: 2px;
+  }
+  .swap .after {
+    font-size: 150px;
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+  .statement .lede { margin-top: 40px; max-width: 34ch; font-size: 32px; }
+
+  /* ---- feature slides -------------------------------------------------- */
+  .feature .inner { align-items: center; }
+  .feature .copy { width: 780px; flex: 0 0 780px; }
+  .feature h2 { font-size: 108px; margin-bottom: 30px; }
+  .feature .lede { max-width: 21ch; }
+
+  .points {
+    list-style: none;
+    margin-top: 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    font-size: 25px;
+    line-height: 1.4;
+    color: rgba(240, 240, 245, 0.6);
+  }
+  .points li .tick {
+    flex: 0 0 auto;
+    margin-top: 9px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent-light);
+  }
+
+  /* Right-hand panel shared by the token, bucket, flow and table slides */
+  .panel {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 900px;
+    right: 130px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  /* ---- format tokens --------------------------------------------------- */
+  .token-row {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 34px 38px;
+    border-radius: 16px;
+    background: rgba(37, 37, 64, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .token-row .fmt { font-size: 32px; color: rgba(240, 240, 245, 0.55); flex: 1 1 auto; }
+  .token-row .to { color: var(--accent-light); font-size: 30px; flex: 0 0 auto; }
+  .token-row .val { font-size: 34px; color: var(--off-white); flex: 0 0 auto; }
+
+  /* ---- reset buckets --------------------------------------------------- */
+  .buckets { display: flex; gap: 22px; }
+  .bucket {
+    flex: 1 1 0;
+    padding: 38px 30px;
+    border-radius: 18px;
+    background: rgba(37, 37, 64, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+  }
+  .bucket .period {
+    font-size: 26px;
+    letter-spacing: 0.1em;
+    color: rgba(240, 240, 245, 0.5);
+    margin-bottom: 20px;
+  }
+  .bucket .count {
+    font-family: 'Jersey 20', sans-serif;
+    font-size: 92px;
+    line-height: 1;
+    color: var(--accent-light);
+  }
+  .bucket .label { font-size: 21px; color: rgba(240, 240, 245, 0.4); margin-top: 16px; }
+  .bucket.fresh .count { color: var(--gold); }
+
+  .note {
+    font-size: 24px;
+    line-height: 1.5;
+    color: rgba(240, 240, 245, 0.45);
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  /* ---- allocation flow -------------------------------------------------- */
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    padding: 28px 34px;
+    border-radius: 16px;
+    background: rgba(37, 37, 64, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .step .num {
+    flex: 0 0 auto;
+    width: 58px; height: 58px;
+    display: grid; place-items: center;
+    border-radius: 12px;
+    background: var(--accent);
+    font-family: 'Jersey 20', sans-serif;
+    font-size: 38px;
+    color: #fff;
+  }
+  .step .label { display: block; font-size: 29px; font-weight: 600; color: var(--off-white); }
+  .step .sub { display: block; font-size: 21px; color: rgba(240, 240, 245, 0.55); margin-top: 6px; }
+
+  .lock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    font-size: 23px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(240, 240, 245, 0.42);
+  }
+  .lock .bar { flex: 1 1 auto; height: 1px; background: rgba(255,255,255,0.1); }
+
+  /* ---- backfill table --------------------------------------------------- */
+  .sheet {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+  }
+  .sheet .head {
+    display: flex;
+    padding: 26px 38px;
+    background: rgba(31, 99, 121, 0.22);
+    font-size: 22px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(240, 240, 245, 0.6);
+  }
+  .sheet .row {
+    display: flex;
+    padding: 26px 38px;
+    background: rgba(37, 37, 64, 0.55);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 31px;
+  }
+  .sheet .c1 { flex: 0 0 300px; color: rgba(240, 240, 245, 0.4); }
+  .sheet .c2 { flex: 0 0 70px; color: var(--accent-light); }
+  .sheet .c3 { flex: 1 1 auto; color: var(--off-white); }
+
+  /* ---- terminal --------------------------------------------------------- */
+  .term {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 900px;
+    right: -110px;
+    transform: translateY(-50%);
+    border-radius: 14px; overflow: hidden; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55); border: 1px solid rgba(255, 255, 255, 0.08); }
+  .term .chrome {
+    height: 44px;
+    background: #2a2a3e;
+    background-image:
+      radial-gradient(circle at 26px 22px, #ff5f57 6.5px, transparent 7px),
+      radial-gradient(circle at 52px 22px, #ffbd2e 6.5px, transparent 7px),
+      radial-gradient(circle at 78px 22px, #28ca42 6.5px, transparent 7px);
+  }
+  .term .body {
+    background: #12121f;
+    padding: 42px 44px;
+    font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 24px;
+    line-height: 1.9;
+  }
+  .term .prompt { color: var(--accent-light); }
+  .term .cmd { color: var(--off-white); }
+  .term .out { color: rgba(240, 240, 245, 0.45); }
+  .term .ok { color: #4ade80; }
+  .term .warn { color: var(--gold); }
+  .term .blank { display: block; height: 20px; }
+
+  /* ---- footer lockup --------------------------------------------------- */
+  .footer {
+    position: absolute;
+    left: 130px;
+    bottom: 62px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    color: rgba(240, 240, 245, 0.4);
+  }
+  .footer img { width: 40px; height: 40px; border-radius: 9px; }
+  .footer b { color: rgba(240, 240, 245, 0.72); font-weight: 600; }
+
+  /* ---- CSV line (slide 2) ---------------------------------------------- */
+  .csvline {
+    display: flex;
+    align-items: stretch;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+    font-size: 30px;
+  }
+  .csvline .cell {
+    padding: 30px 24px;
+    background: rgba(37, 37, 64, 0.62);
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+  .csvline .cell:last-child { border-right: 0; }
+  .csvline .cell .k {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(240, 240, 245, 0.38);
+    white-space: nowrap;
+  }
+  .csvline .cell .v { color: var(--off-white); white-space: nowrap; }
+  .csvline .cell.hl { background: rgba(31, 99, 121, 0.34); }
+  .csvline .cell.hl .v { color: var(--accent-light); }
+  .csvline .cell.gold .v { color: var(--gold); }
+
+  /* ---- treatment table (slide 4) --------------------------------------- */
+  .treat { display: flex; flex-direction: column; gap: 14px; }
+  .treat .r {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 26px 32px;
+    border-radius: 14px;
+    background: rgba(37, 37, 64, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .treat .where { flex: 1 1 auto; font-size: 26px; color: rgba(240, 240, 245, 0.7); }
+  .treat .acct {
+    flex: 0 0 auto;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 31px;
+    color: var(--accent-light);
+    white-space: nowrap;
+  }
+  .treat .r.free .acct { color: var(--gold); }
+
+  /* ---- refusal cards (slide 6) ----------------------------------------- */
+  .refusals { display: flex; flex-direction: column; gap: 18px; }
+  .refusal {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 28px 32px;
+    border-radius: 14px;
+    background: rgba(37, 37, 64, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 5px solid var(--gold);
+  }
+  .refusal .x {
+    flex: 0 0 auto;
+    margin-top: 2px;
+    width: 34px; height: 34px;
+    display: grid; place-items: center;
+    border-radius: 9px;
+    background: rgba(232, 182, 90, 0.16);
+    color: var(--gold);
+    font-size: 21px;
+  }
+  .refusal .msg { display: block; font-size: 25px; line-height: 1.35; color: var(--off-white); }
+  .refusal .why { display: block; font-size: 20px; line-height: 1.4; color: rgba(240, 240, 245, 0.5); margin-top: 8px; }
+
+  /* Only render the requested slide when screenshotting */
+  body.single .slide { display: none; }
+  body.single .slide.active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Cover ============================================================ -->
+<section class="slide cover" data-n="1">
+  <div class="inner">
+    <div class="copy">
+      <div class="eyebrow"><span class="rule"></span> Craft Commerce 5</div>
+      <h1 class="gradient-text">Datevz</h1>
+      <p class="tagline">The file your Steuerberater asked for.</p>
+      <p class="lede">Commerce orders as a DATEV-Format Buchungsstapel &mdash; German VAT, OSS and reverse charge already worked out.</p>
+      <div class="badges">
+        <span class="badge"><span class="dot"></span> $99 &nbsp;·&nbsp; one edition</span>
+        <span class="badge">Craft 5.3+ · Commerce 5 · PHP 8.2+</span>
+      </div>
+    </div>
+    <div class="mark"><img src="assets/icon.svg" alt=""></div>
+  </div>
+</section>
+
+<!-- 2 · One posting ====================================================== -->
+<section class="slide statement" data-n="2">
+  <div class="inner">
+    <div class="eyebrow"><span class="rule"></span> One order, one posting</div>
+    <div class="swap"><span class="caption">&euro;100 of goods at 19% becomes</span></div>
+    <div class="csvline mono" style="margin-top: 30px;">
+      <div class="cell hl"><span class="k">Umsatz</span><span class="v">119,00</span></div>
+      <div class="cell hl"><span class="k">S/H</span><span class="v">S</span></div>
+      <div class="cell"><span class="k">WKZ</span><span class="v">EUR</span></div>
+      <div class="cell"><span class="k">Konto</span><span class="v">1400</span></div>
+      <div class="cell gold"><span class="k">Gegenkonto</span><span class="v">8400</span></div>
+      <div class="cell"><span class="k">BU</span><span class="v">&mdash;</span></div>
+      <div class="cell"><span class="k">Belegdatum</span><span class="v">1503</span></div>
+      <div class="cell"><span class="k">Belegfeld 1</span><span class="v">RE-1042</span></div>
+    </div>
+    <p class="lede">Gross against the debtor in Soll, revenue in Gegenkonto. Direction lives in the
+      Soll/Haben column &mdash; <span class="mono">Umsatz</span> is never signed, because a negative one
+      is a rejected import.</p>
+  </div>
+  <div class="footer"><img src="assets/icon.svg" alt=""> <b>Datevz</b> &nbsp;·&nbsp; justinholt.com/plugins/craft-datevz</div>
+</section>
+
+<!-- 3 · Preview ========================================================== -->
+<section class="slide feature" data-n="3">
+  <div class="inner">
+    <div class="copy">
+      <div class="eyebrow"><span class="rule"></span> Before the file exists</div>
+      <h2>Read it<br>before you<br>send it</h2>
+      <p class="lede">Preview a whole month &mdash; every posting, grouped by order, with each problem under the order that caused it.</p>
+      <ul class="points">
+        <li><span class="tick"></span> The preview and the export run the same code</li>
+        <li><span class="tick"></span> No second implementation that could drift</li>
+      </ul>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="sheet mono">
+      <div class="head"><span class="c1">Konto &rarr; Gegenkonto</span><span class="c2"></span><span class="c3">Umsatz</span></div>
+      <div class="row"><span class="c1">1400 &rarr; 8400</span><span class="c2">S</span><span class="c3">119,00</span></div>
+      <div class="row"><span class="c1">1400 &rarr; 8300</span><span class="c2">S</span><span class="c3">107,00</span></div>
+      <div class="row"><span class="c1">1400 &rarr; 8700</span><span class="c2">H</span><span class="c3">23,80</span></div>
+      <div class="row"><span class="c1">1360 &rarr; 1400</span><span class="c2">S</span><span class="c3">202,20</span></div>
+    </div>
+    <p class="note">The debtor sits in every Konto column, so a batch reconciles against the order total by addition.</p>
+  </div>
+  <div class="footer"><img src="assets/icon.svg" alt=""> <b>Datevz</b> &nbsp;·&nbsp; justinholt.com/plugins/craft-datevz</div>
+</section>
+
+<!-- 4 · VAT treatment ==================================================== -->
+<section class="slide feature" data-n="4">
+  <div class="inner">
+    <div class="copy">
+      <div class="eyebrow"><span class="rule"></span> German VAT</div>
+      <h2>Knows where<br>the goods<br>went</h2>
+      <p class="lede">The treatment comes from the destination and the customer &mdash; not from how much tax happened to be charged.</p>
+      <ul class="points">
+        <li><span class="tick"></span> VAT IDs checked for all 27 member states</li>
+        <li><span class="tick"></span> Never calls VIES &mdash; no outbound requests at all</li>
+      </ul>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="treat">
+      <div class="r"><span class="where">Ships within Germany</span><span class="acct">8400 / 8300</span></div>
+      <div class="r free"><span class="where">EU business, valid VAT ID &mdash; reverse charge</span><span class="acct">8125</span></div>
+      <div class="r"><span class="where">EU consumer, One Stop Shop</span><span class="acct">per country</span></div>
+      <div class="r free"><span class="where">Outside the EU &mdash; export</span><span class="acct">8120</span></div>
+    </div>
+    <p class="note">SKR03 shown. SKR04 ships too, and every number is editable &mdash; the chart of accounts belongs to the practice.</p>
+  </div>
+  <div class="footer"><img src="assets/icon.svg" alt=""> <b>Datevz</b> &nbsp;·&nbsp; justinholt.com/plugins/craft-datevz</div>
+</section>
+
+<!-- 5 · Reconciliation =================================================== -->
+<section class="slide feature" data-n="5">
+  <div class="inner">
+    <div class="copy">
+      <div class="eyebrow"><span class="rule"></span> Every order, every time</div>
+      <h2>Adds up,<br>to the cent</h2>
+      <p class="lede">Everything is done in integer cents, and no batch is written until each order&rsquo;s postings come back to its total.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="lock"><span class="bar"></span> Order RE-1042 <span class="bar"></span></div>
+    <div class="step"><span class="num">1</span><span><b class="label">Bucket the revenue</b><span class="sub">Per account and per rate &mdash; the rate the order was placed at</span></span></div>
+    <div class="step"><span class="num">2</span><span><b class="label">Take included tax back out</b><span class="sub">Line-level and order-level alike, or every gross is inflated by the VAT</span></span></div>
+    <div class="step"><span class="num">3</span><span><b class="label">Split discounts and shipping</b><span class="sub">Weighted, so the parts add back up exactly</span></span></div>
+    <div class="step"><span class="num">4</span><span><b class="label">Reconcile against the total</b><span class="sub">Out by more than the tolerance? The export refuses</span></span></div>
+    <div class="lock"><span class="bar"></span> 119,00 = 119,00 <span class="bar"></span></div>
+  </div>
+  <div class="footer"><img src="assets/icon.svg" alt=""> <b>Datevz</b> &nbsp;·&nbsp; justinholt.com/plugins/craft-datevz</div>
+</section>
+
+<!-- 6 · Refusals ========================================================= -->
+<section class="slide feature" data-n="6">
+  <div class="inner">
+    <div class="copy">
+      <div class="eyebrow"><span class="rule"></span> What it will not do</div>
+      <h2>Refuses,<br>rather than<br>guesses</h2>
+      <p class="lede">A DATEV import is not a good place to find out about a mapping mistake. Each of these stops the export and names the order.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="refusals">
+      <div class="refusal"><span class="x">&#10005;</span><span><b class="msg">The orders fall in 2 different fiscal years</b><span class="why">Belegdatum carries only a day and a month &mdash; half the batch would book into the wrong year, silently</span></span></div>
+      <div class="refusal"><span class="x">&#10005;</span><span><b class="msg">No account is mapped for Kaffeebohnen at 7%</b><span class="why">Names the product and the rate &mdash; and still shows you the other 399 orders</span></span></div>
+      <div class="refusal"><span class="x">&#10005;</span><span><b class="msg">The postings come to 118,99 but the total is 119,00</b><span class="why">Set a rounding account and the cent books there; leave it blank and nothing is written</span></span></div>
+    </div>
+  </div>
+  <div class="footer"><img src="assets/icon.svg" alt=""> <b>Datevz</b> &nbsp;·&nbsp; justinholt.com/plugins/craft-datevz</div>
+</section>
+
+<!-- 7 · Console ========================================================== -->
+<section class="slide feature" data-n="7">
+  <div class="inner">
+    <div class="copy">
+      <div class="eyebrow"><span class="rule"></span> Monthly, on a cron</div>
+      <h2>Fails loudly,<br>not quietly</h2>
+      <p class="lede">A dry run exits non-zero when it finds errors, so a scheduled batch tells you rather than mailing a broken file to the practice.</p>
+    </div>
+  </div>
+  <div class="term">
+    <div class="chrome"></div>
+    <div class="body">
+      <div><span class="prompt">$</span> <span class="cmd">php craft datevz/export/run \</span></div>
+      <div><span class="cmd">&nbsp;&nbsp;&nbsp;&nbsp;--from=2026-01-01 --to=2026-01-31 --dryRun</span></div>
+      <div class="out">412 orders, 987 lines, 84213,55 gross</div>
+      <div class="out"><span class="warn">WARNING</span> [RE-1088]: booked as Export, carries 19,00 tax</div>
+      <span class="blank"></span>
+      <div><span class="prompt">$</span> <span class="cmd">php craft datevz/export/run --from=2026-01-01 --to=2026-01-31</span></div>
+      <div class="out">Batch 31: <span class="ok">EXTF_Buchungsstapel_20260101_20260131.csv</span></div>
+      <span class="blank"></span>
+      <div><span class="prompt">$</span> <span class="cmd">php craft datevz/debtors/export</span></div>
+      <div class="out">Batch 32: <span class="ok">318 debtors</span></div>
+    </div>
+  </div>
+  <div class="footer"><img src="assets/icon.svg" alt=""> <b>Datevz</b> &nbsp;·&nbsp; justinholt.com/plugins/craft-datevz</div>
+</section>
+
+<script>
+  var n = new URLSearchParams(location.search).get('s');
+  if (n) {
+    document.body.classList.add('single');
+    var el = document.querySelector('.slide[data-n="' + n + '"]');
+    if (el) el.classList.add('active');
+  }
+</script>
+</body>
+</html>

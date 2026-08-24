@@ -37,23 +37,9 @@ class Plugin extends BasePlugin
 {
     public const HANDLE = 'datevz';
 
-    public const EDITION_LITE = 'lite';
-    public const EDITION_PRO = 'pro';
-
     public string $schemaVersion = '5.0.0';
     public bool $hasCpSettings = true;
     public bool $hasCpSection = true;
-
-    /**
-     * @inheritdoc
-     */
-    public static function editions(): array
-    {
-        return [
-            self::EDITION_LITE,
-            self::EDITION_PRO,
-        ];
-    }
 
     /**
      * @inheritdoc
@@ -96,11 +82,6 @@ class Plugin extends BasePlugin
     {
         return class_exists(\craft\commerce\Plugin::class)
             && Craft::$app->getPlugins()->isPluginEnabled('commerce');
-    }
-
-    public function isPro(): bool
-    {
-        return $this->is(self::EDITION_PRO, '>=');
     }
 
     public function getAccounts(): Accounts
@@ -215,14 +196,14 @@ class Plugin extends BasePlugin
             ];
         }
 
-        if ($this->isPro() && $user->checkPermission('datevz-manageDebtors')) {
+        if ($user->checkPermission('datevz-manageDebtors')) {
             $subNav['debtors'] = [
                 'label' => Craft::t('datevz', 'Debtors'),
                 'url' => 'datevz/debtors',
             ];
         }
 
-        if ($this->isPro() && $user->checkPermission('datevz-viewLog')) {
+        if ($user->checkPermission('datevz-viewLog')) {
             $subNav['log'] = [
                 'label' => Craft::t('datevz', 'Log'),
                 'url' => 'datevz/log',
@@ -327,7 +308,6 @@ class Plugin extends BasePlugin
                 'order' => $order,
                 'set' => $set,
                 'state' => $this->getBatches()->getOrderState((int)$order->id),
-                'isPro' => $this->isPro(),
             ], View::TEMPLATE_MODE_CP);
         });
     }

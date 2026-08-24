@@ -1,8 +1,6 @@
 {% import "_includes/forms" as forms %}
 {% from "datevz/_macros" import accountField, problemList %}
 
-{% set isPro = plugin.isPro() %}
-
 {{ problemList(problems) }}
 
 <h2>{{ "The practice"|t('datevz') }}</h2>
@@ -220,8 +218,6 @@
     id: 'ossEnabled',
     name: 'ossEnabled',
     on: settings.ossEnabled,
-    disabled: not isPro,
-    warning: isPro ? null : "Pro"|t('datevz'),
 }) }}
 
 {{ forms.selectField({
@@ -270,7 +266,7 @@
     value: settings.debtorMode,
     options: [
         { label: "One collective account"|t('datevz'), value: 'collective' },
-        { label: "A personal account per customer (Pro)"|t('datevz'), value: 'perCustomer' },
+        { label: "A personal account per customer"|t('datevz'), value: 'perCustomer' },
     ],
 }) }}
 
@@ -288,7 +284,6 @@
         name: 'debtorRangeStart',
         value: settings.debtorRangeStart,
         size: 8,
-        disabled: not isPro,
     }) }}
 
     {{ forms.textField({
@@ -297,7 +292,6 @@
         name: 'debtorRangeEnd',
         value: settings.debtorRangeEnd,
         size: 8,
-        disabled: not isPro,
     }) }}
 </div>
 
@@ -327,7 +321,7 @@
 
 <hr>
 
-<h2>{{ "Payments"|t('datevz') }}{% if not isPro %} <span class="light">({{ "Pro"|t('datevz') }})</span>{% endif %}</h2>
+<h2>{{ "Payments"|t('datevz') }}</h2>
 
 {{ forms.lightswitchField({
     label: "Post payments"|t('datevz'),
@@ -335,7 +329,6 @@
     id: 'postPayments',
     name: 'postPayments',
     on: settings.postPayments,
-    disabled: not isPro,
 }) }}
 
 {{ accountField({ label: "Default money account"|t('datevz'), name: 'accountPaymentDefault', value: settings.accountPaymentDefault, instructions: "Used by any gateway with no account of its own. A Geldtransit account is the usual choice."|t('datevz') }) }}
@@ -353,7 +346,7 @@
                             <input type="text" class="text code" size="8"
                                    name="paymentAccounts[{{ gateway.handle }}]"
                                    value="{{ settings.paymentAccounts[gateway.handle] ?? '' }}"
-                                   {{ isPro ? '' : 'disabled' }}>
+                                  >
                         </td>
                     </tr>
                 {% endfor %}
@@ -368,7 +361,6 @@
     id: 'postGatewayFees',
     name: 'postGatewayFees',
     on: settings.postGatewayFees,
-    disabled: not isPro,
 }) }}
 
 {{ accountField({ label: "Gateway fees"|t('datevz'), name: 'accountFees', value: settings.accountFees }) }}
@@ -378,7 +370,6 @@
     id: 'postRefunds',
     name: 'postRefunds',
     on: settings.postRefunds,
-    disabled: not isPro,
 }) }}
 
 {{ forms.lightswitchField({
@@ -387,12 +378,11 @@
     id: 'refundPostsCreditNote',
     name: 'refundPostsCreditNote',
     on: settings.refundPostsCreditNote,
-    disabled: not isPro,
 }) }}
 
 <hr>
 
-<h2>{{ "One Stop Shop accounts"|t('datevz') }}{% if not isPro %} <span class="light">({{ "Pro"|t('datevz') }})</span>{% endif %}</h2>
+<h2>{{ "One Stop Shop accounts"|t('datevz') }}</h2>
 
 <p class="light">{{ "Only the countries you actually sell to need an account. Everything left blank is reported as a problem before it can reach a file."|t('datevz') }}</p>
 
@@ -408,8 +398,8 @@
         {% for code, prefix in euCountries %}
             <tr>
                 <td><strong>{{ code }}</strong> <span class="light">{{ prefix }}</span></td>
-                <td><input type="text" class="text code" size="8" name="ossAccounts[{{ code }}][account]" value="{{ settings.ossAccounts[code].account ?? '' }}" {{ isPro ? '' : 'disabled' }}></td>
-                <td><input type="text" class="text code" size="4" name="ossAccounts[{{ code }}][taxKey]" value="{{ settings.ossAccounts[code].taxKey ?? '' }}" {{ isPro ? '' : 'disabled' }}></td>
+                <td><input type="text" class="text code" size="8" name="ossAccounts[{{ code }}][account]" value="{{ settings.ossAccounts[code].account ?? '' }}"></td>
+                <td><input type="text" class="text code" size="4" name="ossAccounts[{{ code }}][taxKey]" value="{{ settings.ossAccounts[code].taxKey ?? '' }}"></td>
             </tr>
         {% endfor %}
     </tbody>
@@ -417,7 +407,7 @@
 
 <hr>
 
-<h2>{{ "Account mapping rules"|t('datevz') }}{% if not isPro %} <span class="light">({{ "Pro"|t('datevz') }})</span>{% endif %}</h2>
+<h2>{{ "Account mapping rules"|t('datevz') }}</h2>
 
 {{ forms.editableTableField({
     label: "Rules"|t('datevz'),
@@ -441,7 +431,6 @@
     },
     rows: settings.getAccountRules(),
     addRowLabel: "Add a rule"|t('datevz'),
-    static: not isPro,
 }) }}
 
 <hr>

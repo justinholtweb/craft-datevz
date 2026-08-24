@@ -32,10 +32,9 @@ class Debtors extends Component
      */
     public function accountForOrder(Order $order): string
     {
-        $plugin = Plugin::getInstance();
-        $settings = $plugin->getSettings();
+        $settings = Plugin::getInstance()->getSettings();
 
-        if ($settings->debtorMode !== Settings::DEBTOR_PER_CUSTOMER || !$plugin->isPro()) {
+        if ($settings->debtorMode !== Settings::DEBTOR_PER_CUSTOMER) {
             return $settings->collectiveDebtorAccount;
         }
 

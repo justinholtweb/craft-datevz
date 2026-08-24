@@ -27,15 +27,15 @@ Initial release.
   was produced under and the problems it was produced despite.
 - **Re-export guard** — an order already in a batch stays out of the next one; deleting a batch
   releases its orders.
-- **Debtor accounts**: one collective account, or (Pro) a personal account per customer allocated
+- **Debtor accounts**: one collective account, or a personal account per customer allocated
   from a range and keyed on the customer or their email.
-- **Debitoren/Kreditoren master-data export** (Pro).
+- **Debitoren/Kreditoren master-data export**.
 - **Account mapping rules** by SKU (with wildcards), product type, category or shipping method
-  (Pro).
-- **One Stop Shop** destination accounts per member state (Pro).
-- **Payment postings** per gateway, with gateway fees when the gateway records one (Pro).
-- **Refunds** as a money movement plus a proportional credit note (Pro).
-- **Log** of exports, downloads and refusals, with retention (Pro).
+ .
+- **One Stop Shop** destination accounts per member state.
+- **Payment postings** per gateway, with gateway fees when the gateway records one.
+- **Refunds** as a money movement plus a proportional credit note.
+- **Log** of exports, downloads and refusals, with retention.
 - Panel on Commerce's order screen showing the treatment, the debtor account, the postings and the
   export history.
 - Console commands: `datevz/export/run`, `datevz/export/list`, `datevz/debtors/export`,

@@ -1,4 +1,3 @@
-
 # The Craft License
 
 Copyright © Justinholt.com Incorporated. All rights reserved.

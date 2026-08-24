@@ -6,8 +6,8 @@
  *
  *     ddev exec php /var/www/craft-datevz/tests/integration/checks.php
  *
- * Idempotent and self-cleaning: fixture products, orders, batches, debtor rows, log entries and
- * the plugin settings it overwrites are all restored in a `finally`, pass or fail.
+ * Idempotent and self-cleaning: fixture products, orders, batches, debtor rows and log entries are
+ * all removed in a `finally`, pass or fail. Settings are only ever changed in memory.
  */
 
 $root = getcwd();
@@ -75,22 +75,6 @@ $suffix = substr(md5((string)microtime(true)), 0, 6);
 $createdProducts = [];
 $createdOrders = [];
 $createdBatches = [];
-$originalEdition = $plugin->edition;
-
-/**
- * Flip the edition for the checks that follow.
- *
- * In memory, not through `Plugins::switchEdition()`: that is a project config write, and a second
- * one in the same process throws `StaleResourceException` because the config this process loaded
- * is no longer the newest. `Plugin::is()` reads `$plugin->edition`, so setting it is enough — and
- * nothing is left behind for the next run to trip over.
- */
-function switchEdition(string $edition): void
-{
-    global $plugin;
-
-    $plugin->edition = $edition;
-}
 
 /**
  * Overrides for the duration of one check.
@@ -333,7 +317,6 @@ function findPosting(PostingSet $set, string $contraAccount): ?Posting
 }
 
 try {
-    switchEdition(Plugin::EDITION_PRO);
     baseSettings();
 
     // ---------------------------------------------------------------------
@@ -1139,7 +1122,7 @@ try {
     });
 
     // ---------------------------------------------------------------------
-    section('Payments and refunds (Pro)');
+    section('Payments and refunds');
 
     /**
      * A successful transaction on an order, written straight to Commerce.
@@ -1628,59 +1611,43 @@ try {
     });
 
     // ---------------------------------------------------------------------
-    section('Lite');
+    section('One edition');
 
-    switchEdition(Plugin::EDITION_LITE);
-    baseSettings();
+    check('the plugin ships a single edition', function() use ($plugin) {
+        return $plugin::editions() === ['standard'] ?: json_encode($plugin::editions());
+    });
 
-    check('Lite ignores the mapping rules', function() use ($plugin, $suffix) {
+    check('mapping rules apply without an edition check', function() use ($plugin, $suffix) {
         baseSettings(['accountRules' => [['match' => 'sku', 'value' => "DATEVZ-A-$suffix", 'account' => '8555']]]);
         $mapping = $plugin->getAccounts()->revenueAccountFor(Treatment::DOMESTIC, 19.0, ['sku' => "DATEVZ-A-$suffix"]);
         baseSettings();
 
-        return $mapping['account'] === '8400' ?: json_encode($mapping);
+        return $mapping['account'] === '8555' ?: json_encode($mapping);
     });
 
-    check('Lite keeps charging home VAT even with OSS switched on', function() use ($plugin, $euConsumerOrder) {
+    check('OSS applies as soon as it is switched on', function() use ($plugin, $euConsumerOrder) {
         baseSettings(['ossEnabled' => true, 'ossAccounts' => ['AT' => ['account' => '8336']]]);
         $treatment = $plugin->getAccounts()->treatmentForOrder($euConsumerOrder);
         baseSettings();
 
-        return $treatment === Treatment::DOMESTIC ?: $treatment;
+        return $treatment === Treatment::OSS ?: $treatment;
     });
 
-    check('Lite does not post payments', function() use ($plugin, $paidOrder) {
-        baseSettings(['postPayments' => true]);
-        $set = $plugin->getPostings()->buildForOrder($paidOrder);
-        baseSettings();
-
-        return postingsOfKind($set->postings, Posting::KIND_PAYMENT) === [];
-    });
-
-    check('Lite still books a domestic sale correctly — the core is not the paid part', function() use ($plugin, $domesticOrder) {
-        $set = $plugin->getPostings()->buildForOrder($domesticOrder);
-
-        return count($set->postings) === 1 && Money::cents($set->postings[0]->amount) === 11900
-            ?: json_encode(array_map(fn($p) => $p->describe(), $set->postings));
-    });
-
-    check('Lite still uses the collective debtor account in per-customer mode', function() use ($plugin, $domesticOrder) {
+    check('per-customer debtor accounts apply without an edition check', function() use ($plugin, $domesticOrder) {
         baseSettings(['debtorMode' => Settings::DEBTOR_PER_CUSTOMER]);
         $account = $plugin->getDebtors()->accountForOrder($domesticOrder);
         baseSettings();
 
-        return $account === '1400' ?: $account;
+        return $account !== '' && $account !== '1400' ?: "got '$account'";
     });
 
-    check('Lite keeps a shorter log tail', function() use ($plugin) {
+    check('log retention is whatever the setting says', function() use ($plugin) {
         baseSettings(['logRetentionDays' => 365]);
         $days = $plugin->getSettings()->getEffectiveLogRetentionDays();
         baseSettings();
 
-        return $days === 14 ?: $days;
+        return $days === 365 ?: $days;
     });
-
-    switchEdition(Plugin::EDITION_PRO);
 
     // ---------------------------------------------------------------------
     section('Log');
@@ -1747,8 +1714,6 @@ try {
     }
 
     // Settings were only ever changed in memory, so there is nothing on disk to put back.
-
-    switchEdition($originalEdition);
 
     echo "  ✓ fixtures removed, settings restored\n";
 

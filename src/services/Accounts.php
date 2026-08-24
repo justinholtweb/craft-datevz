@@ -170,7 +170,7 @@ class Accounts extends Component
 
         // Distance selling: taxed in the destination state, declared through the One Stop Shop.
         // Until the shop registers for OSS it keeps charging home VAT, so this stays opt-in.
-        if ($settings->ossEnabled && Plugin::getInstance()->isPro()) {
+        if ($settings->ossEnabled) {
             return Treatment::OSS;
         }
 
@@ -202,16 +202,14 @@ class Accounts extends Component
     {
         $settings = Plugin::getInstance()->getSettings();
 
-        if (Plugin::getInstance()->isPro()) {
-            $rule = $this->matchRule($context);
+        $rule = $this->matchRule($context);
 
-            if ($rule !== null) {
-                return [
-                    'account' => $rule['account'],
-                    'taxKey' => $rule['taxKey'] ?? '',
-                    'rule' => $rule,
-                ];
-            }
+        if ($rule !== null) {
+            return [
+                'account' => $rule['account'],
+                'taxKey' => $rule['taxKey'] ?? '',
+                'rule' => $rule,
+            ];
         }
 
         $band = $this->rateBand($rate);

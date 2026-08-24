@@ -57,11 +57,6 @@ class DatevzVariable
         return Plugin::getInstance()->getBatches()->getBatches($type, $limit);
     }
 
-    public function isPro(): bool
-    {
-        return Plugin::getInstance()->isPro();
-    }
-
     /**
      * @return array<int, array{level: string, message: string}>
      */

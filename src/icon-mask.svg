@@ -1,9 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Datevz">
-    <!-- A journal page ruled into Soll and Haben: the shape of a Buchungsstapel. -->
-    <path d="M18 8h50l16 16v68a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-    <path d="M66 8v18h18" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-    <path d="M49 44v40" stroke="currentColor" stroke-width="5"/>
-    <path d="M26 44h46" stroke="currentColor" stroke-width="5"/>
-    <path d="M28 58h14M28 70h10" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-    <path d="M58 58h14M58 70h10" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Rounded tile: 22.44% radius, matching the rest of the family -->
+  <rect x="0" y="0" width="100" height="100" rx="22.44" fill="#1F6379"/>
+  <g fill="#FEFEFE">
+    <!-- A T-account: the shape every bookkeeper reads before they read the words.
+         Soll on the left of the rule, Haben on the right. -->
+    <rect x="17" y="28" width="66" height="5" rx="1.5"/>
+    <rect x="47.5" y="28" width="5" height="54" rx="1.5"/>
+    <!-- Soll: three postings, ragged like real figures -->
+    <rect x="23" y="43" width="19" height="4" rx="2"/>
+    <rect x="23" y="55" width="14" height="4" rx="2"/>
+    <rect x="23" y="67" width="17" height="4" rx="2"/>
+    <!-- Haben: two -->
+    <rect x="58" y="43" width="17" height="4" rx="2"/>
+    <rect x="58" y="55" width="12" height="4" rx="2"/>
+  </g>
 </svg>

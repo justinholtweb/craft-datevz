@@ -119,10 +119,8 @@ class Postings extends Component
 
         $this->reconcile($order, $set, $debtor, $shared, $settings);
 
-        if ($plugin->isPro()) {
-            $this->addPaymentPostings($order, $set, $debtor, $shared, $settings);
-            $this->addRefundPostings($order, $set, $debtor, $shared, $settings);
-        }
+        $this->addPaymentPostings($order, $set, $debtor, $shared, $settings);
+        $this->addRefundPostings($order, $set, $debtor, $shared, $settings);
 
         $this->checkTreatment($order, $set);
 

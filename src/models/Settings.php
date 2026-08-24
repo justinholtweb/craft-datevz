@@ -93,7 +93,7 @@ class Settings extends Model
     /** Treat an EU B2B order with a valid VAT ID as a tax-free intra-community supply. */
     public bool $reverseChargeEnabled = true;
 
-    /** Book EU distance sales to their destination country's OSS account (Pro). */
+    /** Book EU distance sales to their destination country's OSS account. */
     public bool $ossEnabled = false;
 
     /** `dateOrdered` or `datePaid` — which date the Belegdatum and the range filter use. */
@@ -105,20 +105,20 @@ class Settings extends Model
     /** Object template rendered against the order for the Buchungstext (60 characters). */
     public string $bookingTextTemplate = 'Shop {{ object.reference }}';
 
-    /** Object templates for the two cost centre columns (Pro). */
+    /** Object templates for the two cost centre columns. */
     public string $costCentre1Template = '';
     public string $costCentre2Template = '';
 
-    /** Post the payments as well as the invoices (Pro). */
+    /** Post the payments as well as the invoices. */
     public bool $postPayments = false;
 
-    /** Post refunds as reversing entries (Pro). */
+    /** Post refunds as reversing entries. */
     public bool $postRefunds = false;
 
-    /** A refund also reverses the revenue, as a credit note does. Off leaves only the money movement (Pro). */
+    /** A refund also reverses the revenue, as a credit note does. Off leaves only the money movement. */
     public bool $refundPostsCreditNote = true;
 
-    /** Post gateway fees to their own account when the transaction records one (Pro). */
+    /** Post gateway fees to their own account when the transaction records one. */
     public bool $postGatewayFees = false;
 
     /** `net` folds a discount into the revenue line; `separate` books it to its own account. */
@@ -135,7 +135,7 @@ class Settings extends Model
 
     public string $collectiveDebtorAccount = '';
 
-    /** Allocation range for per-customer debtor numbers (Pro). */
+    /** Allocation range for per-customer debtor numbers. */
     public int $debtorRangeStart = 10000;
     public int $debtorRangeEnd = 69999;
 
@@ -167,14 +167,14 @@ class Settings extends Model
     public string $taxKeyTaxFree = '';
 
     /**
-     * One Stop Shop: destination country code => `['account' => …, 'taxKey' => …]` (Pro).
+     * One Stop Shop: destination country code => `['account' => …, 'taxKey' => …]`.
      *
      * @var array<string, array{account?: string, taxKey?: string}>
      */
     public array $ossAccounts = [];
 
     /**
-     * Gateway id or handle => money account for payments (Pro).
+     * Gateway id or handle => money account for payments.
      *
      * @var array<string, string>
      */
@@ -184,7 +184,7 @@ class Settings extends Model
     public string $accountPaymentDefault = '';
 
     /**
-     * Per-product account rules, first match wins (Pro). Each row is
+     * Per-product account rules, first match wins. Each row is
      * `['match' => productType|sku|category|shippingMethod, 'value' => …, 'account' => …, 'taxKey' => …]`.
      *
      * @var array<int, array<string, string>>
@@ -352,17 +352,10 @@ class Settings extends Model
     }
 
     /**
-     * Effective log retention. Lite has no log screen, so it keeps a short tail rather than
-     * letting the table grow forever somewhere nobody can see it.
+     * Days of log history to keep. 0 keeps everything.
      */
     public function getEffectiveLogRetentionDays(): int
     {
-        $plugin = Plugin::getInstance();
-
-        if ($plugin !== null && !$plugin->isPro()) {
-            return 14;
-        }
-
         return $this->logRetentionDays;
     }
 

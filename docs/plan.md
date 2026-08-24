@@ -17,9 +17,9 @@ data without inventing anything.
 3. **Refuse rather than guess.** Anything that would import wrong — an unmapped account, a batch
    over a year-end, postings that do not reconcile — stops the export and names the order.
 4. **Preview and export share one code path.** `services\Postings::buildForOrder()`.
-5. **Editions.** Lite is a complete, honest Buchungsstapel export. Pro is what a shop with EU
-   customers, gateways and a real receivables ledger needs: OSS, mapping rules, per-customer
-   debtors, payments, refunds, the log.
+5. **One edition, $99.** A shop that needs a DATEV file needs OSS, mapping rules, debtor accounts
+   and payment postings too — discovering at month-end that the tier you bought cannot book a
+   refund is not a decision anyone should have to make. Renewal is $79/yr.
 
 ## Phases
 

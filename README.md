@@ -26,26 +26,27 @@ Then open **Settings → Plugins → Datevz** and fill in the four things that c
 practice: the **Beraternummer**, the **Mandantennummer**, the **Sachkontenlänge**, and which chart
 of accounts (SKR03 or SKR04) the client is on. Everything else has a working default.
 
-## Editions
+## What it costs
 
-| | Lite (free) | Pro |
-|---|---|---|
-| Buchungsstapel export (DATEV-Format, v12/v13) | ✅ | ✅ |
-| SKR03 / SKR04 account presets | ✅ | ✅ |
-| Revenue split per tax rate, per account | ✅ | ✅ |
-| Reverse charge and export treatment | ✅ | ✅ |
-| Preview before exporting, with per-order problems | ✅ | ✅ |
-| Reconciliation against the order total | ✅ | ✅ |
-| Batch archive with checksums | ✅ | ✅ |
-| Panel on Commerce's order screen | ✅ | ✅ |
-| Console commands | ✅ | ✅ |
-| `craft.datevz.*` Twig API | ✅ | ✅ |
-| **One Stop Shop** — per-destination revenue accounts | — | ✅ |
-| **Account mapping rules** — by SKU, product type, category, shipping method | — | ✅ |
-| **Per-customer debtor accounts** + Debitoren master data export | — | ✅ |
-| **Payment postings** per gateway, with fees | — | ✅ |
-| **Refunds** as credit notes | — | ✅ |
-| **Log** of every export, download and refusal | — | ✅ |
+**$99**, and $79 a year to keep receiving updates. One edition — everything below is in it. There
+is no feature you discover you needed at month-end and cannot have.
+
+| | |
+|---|---|
+| Buchungsstapel export (DATEV-Format, v12/v13) | ✅ |
+| SKR03 / SKR04 account presets | ✅ |
+| Revenue split per tax rate, per account | ✅ |
+| Reverse charge, export and **One Stop Shop** treatment | ✅ |
+| Account mapping rules — by SKU, product type, category, shipping method | ✅ |
+| Per-customer debtor accounts + Debitoren master data export | ✅ |
+| Payment postings per gateway, with fees | ✅ |
+| Refunds as credit notes | ✅ |
+| Preview before exporting, with per-order problems | ✅ |
+| Reconciliation against the order total | ✅ |
+| Batch archive with checksums | ✅ |
+| Log of every export, download and refusal | ✅ |
+| Panel on Commerce's order screen | ✅ |
+| Console commands and `craft.datevz.*` Twig API | ✅ |
 
 ## What a posting looks like
 
@@ -71,7 +72,7 @@ Datevz decides how an order is treated from where it is going and who the custom
 |---|---|---|
 | Ships within Germany | Domestic | 8400 / 8300 by rate |
 | EU consumer, OSS off | Domestic | 8400 / 8300 |
-| EU consumer, OSS on (Pro) | Distance sale | the account you map for that country |
+| EU consumer, OSS on | Distance sale | the account you map for that country |
 | EU business with a valid VAT ID for its own country | Reverse charge | 8125 |
 | Outside the EU | Export | 8120 |
 
@@ -101,13 +102,13 @@ the preset buttons never overwrite one you have already set.
 | Money (Geldtransit) | 1360 | 1460 |
 | Collective debtor | 1400 | 1200 |
 
-**Mapping rules** (Pro) beat all of it: match a SKU (`BOOK-*` works), a product type, a category or
+**Mapping rules** beat all of it: match a SKU (`BOOK-*` works), a product type, a category or
 a shipping method, and send it to an account of its own. First match wins.
 
 ## Debtors
 
 Two modes. **Collective** books every receivable to one account — right for a shop with thousands
-of one-off buyers. **Per customer** (Pro) allocates a personal account from a range you choose,
+of one-off buyers. **Per customer** allocates a personal account from a range you choose,
 keyed to the customer and falling back to their email address, so somebody who ordered as a guest
 and later registered keeps one number. Those accounts can be exported as a
 **Debitoren/Kreditoren** master-data file for the practice to import.
@@ -115,7 +116,7 @@ and later registered keeps one number. Those accounts can be exported as a
 Debtor accounts are always **one digit longer** than the Sachkonten. Datevz checks that before it
 writes anything; getting it wrong is the most common reason an otherwise fine batch is refused.
 
-## Payments and refunds (Pro)
+## Payments and refunds
 
 - Each successful transaction books the money in against the debtor, on the account mapped for its
   gateway (a Geldtransit account is the usual choice).

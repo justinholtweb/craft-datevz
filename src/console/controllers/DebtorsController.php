@@ -30,12 +30,6 @@ class DebtorsController extends Controller
     {
         $plugin = Plugin::getInstance();
 
-        if (!$plugin->isPro()) {
-            $this->stderr("Debtor master data is a Pro feature.\n", Console::FG_RED);
-
-            return ExitCode::UNAVAILABLE;
-        }
-
         $debtors = $plugin->getDebtors()->getAll(null, 5000);
         $batch = $plugin->getBatches()->createDebtorBatch($debtors);
 

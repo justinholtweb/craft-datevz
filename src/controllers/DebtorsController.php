@@ -5,7 +5,6 @@ namespace justinholtweb\datevz\controllers;
 use Craft;
 use craft\web\Controller;
 use justinholtweb\datevz\Plugin;
-use yii\web\ForbiddenHttpException;
 use yii\web\Response;
 
 /**
@@ -13,9 +12,6 @@ use yii\web\Response;
  */
 class DebtorsController extends Controller
 {
-    /**
-     * @throws ForbiddenHttpException
-     */
     public function beforeAction($action): bool
     {
         if (!parent::beforeAction($action)) {
@@ -27,10 +23,6 @@ class DebtorsController extends Controller
         $this->requireCpRequest();
 
         $this->requirePermission('datevz-manageDebtors');
-
-        if (!Plugin::getInstance()->isPro()) {
-            throw new ForbiddenHttpException(Craft::t('datevz', 'Debtor accounts are a Pro feature.'));
-        }
 
         return true;
     }

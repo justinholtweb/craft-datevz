@@ -3,8 +3,9 @@
 ## Project Overview
 
 Datevz turns Craft Commerce orders into a **DATEV-Format Buchungsstapel** a German tax practice can
-import, and (Pro) a Debitoren/Kreditoren master-data file. Distributed as
-`justinholtweb/craft-datevz`. **Lite (free) + Pro.**
+import, plus a Debitoren/Kreditoren master-data file. Distributed as
+`justinholtweb/craft-datevz`. **One edition, $99** (renews $79/yr) — there is no free tier and no
+feature gate; a shop that needs a DATEV file needs all of it.
 
 ## Why it exists
 
@@ -90,8 +91,9 @@ valid UTF-8 and a utf8mb4 column rejects them outright (`1366 Incorrect string v
   so a monthly batch carries the last day of the previous month and misses its own. Everything
   goes through `helpers\Dates::parse()`, which assumes the system time zone.
 - **One project config write per process.** A second `Plugins::switchEdition()` in the same script
-  throws `StaleResourceException`. The checks flip `$plugin->edition` in memory instead — which is
-  what `Plugin::is()` actually reads — and never touch project config.
+  throws `StaleResourceException`. While the plugin still had two editions the checks flipped
+  `$plugin->edition` in memory instead — which is what `Plugin::is()` actually reads — and never
+  touched project config. Kept here because it applies to every plugin in the family.
 - **`savePluginSettings()` is a project config write too.** A suite that changed settings sixty
   times spent its run on YAML and eventually lost its database connection; test overrides are set
   on the live settings model.
@@ -116,8 +118,7 @@ ddev exec bash -c 'find /var/www/craft-datevz/src -name "*.php" -print0 | xargs 
 ```
 
 The suite builds real Commerce orders with hand-written adjustments (recalculation off, so the
-numbers are exactly what a real tax setup would produce), runs the bulk of its checks as Pro,
-exercises the Lite behaviour in its own section, and removes every fixture in a `finally`. It
+numbers are exactly what a real tax setup would produce), and removes every fixture in a `finally`. It
 books in whatever currency the harness store trades in, because a currency mismatch is now an
 error in its own right.
 
