@@ -28,7 +28,7 @@ data without inventing anything.
 3. Services — `Accounts`, `Postings`, `Debtors`, `Batches`, `Validation`, `Log`. ✅
 4. Control panel — settings, export screen with preview, batches, debtors, log, order panel. ✅
 5. Console — export, debtor export, log pruning. ✅
-6. Checks — 174 integration checks in the plugin-testing harness. ✅
+6. Checks — 173 integration checks in the plugin-testing harness. ✅
 
 ## Not in scope (yet)
 

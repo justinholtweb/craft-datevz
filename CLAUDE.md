@@ -113,7 +113,7 @@ No local PHP on this Mac. Everything runs inside the plugin-testing container:
 
 ```sh
 cd ~/Sites/plugin-testing
-ddev exec php /var/www/craft-datevz/tests/integration/checks.php   # 174 checks
+ddev exec php /var/www/craft-datevz/tests/integration/checks.php   # 173 checks
 ddev exec bash -c 'find /var/www/craft-datevz/src -name "*.php" -print0 | xargs -0 -n1 php -l'
 ```
 
